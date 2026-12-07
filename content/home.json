@@ -2,7 +2,7 @@
   "heroMetrics": [
     {
       "value": "76% → 97%",
-      "label": "Data accuracy improved through validation frameworks",
+      "label": "Data accuracy raised by cleaning and reconciling 15,000+ CRM and ERP records",
       "tag": "Data quality",
       "track": "data-bi"
     },

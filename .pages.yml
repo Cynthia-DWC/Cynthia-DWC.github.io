@@ -243,7 +243,7 @@ content:
       - { name: role, label: Role, type: string }
       - { name: company, label: Company, type: string }
       - { name: location, label: Location, type: string }
-      - { name: type, label: Employment type, type: select, options: { values: [Full-time, Contract, Part-time, Freelance, Internship] } }
+      - { name: type, label: Employment type, type: select, options: { values: [Full-time, Contract, Part-time, "Part-time, Volunteer", Freelance, Internship, NYSC] } }
       - { name: start, label: Start, type: string, description: "e.g. Feb 2026" }
       - { name: end, label: End, type: string, description: "e.g. Present" }
       - name: bullets

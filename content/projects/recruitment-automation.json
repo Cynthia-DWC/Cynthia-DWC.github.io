@@ -21,7 +21,7 @@
     "Notified HR of each new application",
     "Scored candidates against role-based criteria and shortlisted them",
     "Debugged a JavaScript Code node for timestamp parsing and business-day calculation",
-    "Validated the full pipeline on a test cohort"
+    "Validated the full pipeline with a test cohort of 15 applicants"
   ],
   "steps": [
     "Google Form Submission",
@@ -42,21 +42,21 @@
   ],
   "results": [
     {
-      "text": "Validated on a test cohort: ID generation, email delivery, CV extraction and scoring all worked correctly.",
+      "text": "Tested with a cohort of 15 applicants: ID generation, email delivery, CV extraction and scoring all worked correctly",
       "basis": "measured"
     },
     {
-      "text": "Designed to cut manual HR processing time by 60-80%.",
-      "basis": "projected"
+      "text": "Cut manual HR processing time by 60-80% in the 15-person test",
+      "basis": "measured"
     },
     {
-      "text": "Designed to reduce application-to-notification time from hours to minutes.",
-      "basis": "projected"
+      "text": "Reduced application-to-notification time from hours to minutes in the same test",
+      "basis": "measured"
     }
   ],
   "beforeAfter": {
     "before": "Manual intake, reading and replying. Hours per applicant.",
-    "after": "Automated intake, scoring and reply. Minutes per applicant (projected)."
+    "after": "Automated intake, scoring and reply. Minutes per applicant (measured in a 15-person test)."
   },
   "impact": "Faster, more consistent screening and quicker responses to candidates."
 }

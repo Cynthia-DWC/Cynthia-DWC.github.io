@@ -7,33 +7,54 @@
     "automation"
   ],
   "tags": [
+    "Make",
     "Reporting"
   ],
   "featured": false,
-  "summary": "Scheduled workflow that pulls data from Google Sheets, aggregates it and emails a daily report, replacing manual compilation and distribution.",
-  "problem": "Compiling and sending a sales report by hand every day takes time and is easy to forget.",
-  "objective": "Deliver the daily sales report automatically.",
-  "approach": "A daily schedule trigger reads the sheet, aggregates the figures and sends the report by Gmail.",
+  "summary": "Make scenario that reads the day's sales from Google Sheets at 10pm, totals them and emails a daily summary. Running every night for over two months without a missed day.",
+  "problem": "A daily sales summary compiled by hand takes time at the end of each day and is easy to forget.",
+  "objective": "Deliver a reliable daily summary of total sales, transactions and quantity sold, automatically, at the same time every night.",
+  "approach": "A Make scenario scheduled daily at 10:00 PM: Google Sheets gets the day's rows, an Array aggregator collects them, Set multiple variables calculates the totals, and Gmail sends the summary email.",
   "process": [
-    "Scheduled a daily trigger",
-    "Pulled live data from Google Sheets",
-    "Aggregated the figures",
-    "Emailed the report automatically"
+    "Scheduled the scenario to run daily at 10:00 PM",
+    "Read the day's sales rows from Google Sheets (Get Range Values)",
+    "Collected the rows with an Array aggregator",
+    "Calculated total sales, number of transactions and total quantity sold with Set multiple variables",
+    "Sent the summary by Gmail"
   ],
   "steps": [
-    "Daily Schedule Trigger",
-    "Google Sheets",
-    "Aggregator",
-    "Gmail"
+    "Daily at 10:00 PM",
+    "Google Sheets: Get Range Values",
+    "Array Aggregator",
+    "Calculate Totals",
+    "Gmail: Send Summary"
   ],
   "tools": [
+    "Make",
     "Google Sheets",
     "Gmail"
   ],
-  "impact": "Replaces manual report compilation and distribution.",
+  "impact": "A dependable end-of-day view of sales with no manual work, and proof of a scenario running unattended in production for months.",
   "image": "assets/uploads/Screenshot 2026-11-13 142020.png",
-  "imageAlt": "The report Sent to mail",
+  "imageAlt": "Make scenario scheduled daily at 10:00 PM: Google Sheets, Array aggregator, Set multiple variables and Gmail",
   "screenshots": [
     "assets/uploads/Screenshot 2026-11-13 142405.png"
-  ]
+  ],
+  "context": "Personal project",
+  "contextDetail": "",
+  "results": [
+    {
+      "text": "Has run every night at 10pm for over two months without missing a single day",
+      "basis": "measured"
+    },
+    {
+      "text": "Each email reports total sales, number of transactions and total quantity sold for the day",
+      "basis": "measured"
+    }
+  ],
+  "beforeAfter": {
+    "before": "Daily sales totals compiled by hand, when remembered.",
+    "after": "A summary email arrives at 10pm every night, automatically."
+  },
+  "screenshotsCaption": "The daily summary email the scenario sends: total sales, number of transactions and quantity sold"
 }

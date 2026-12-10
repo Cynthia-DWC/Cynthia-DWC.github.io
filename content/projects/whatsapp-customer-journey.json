@@ -10,14 +10,14 @@
     "n8n"
   ],
   "featured": false,
-  "summary": "Scheduled n8n workflow that reads bookings from Google Sheets, sends each customer a WhatsApp reminder three days before their trip, then a follow-up message to confirm they were satisfied.",
+  "summary": "Daily n8n workflow for a travel agency: sends each customer a WhatsApp checklist three days before departure and a welcome-back message one day after return, each exactly once.",
   "process": [
-    "Scheduled the workflow to run automatically and read all bookings from Google Sheets",
-    "Used IF logic to route each customer to the pre-trip reminder or the satisfaction follow-up",
-    "Looped over customers one at a time, sending each WhatsApp message through an HTTP Request to WSAPI",
-    "Updated each customer's row after sending, so no one is messaged twice",
-    "Added a Wait step between messages to pace sending",
-    "Replaced the manual reminder process and tested the workflow end to end"
+    "Scheduled a daily run that reads every trip from Google Sheets (name, WhatsApp number, departure date, return date)",
+    "Used IF logic on the dates: three days before departure goes to the pre-trip branch, one day after return goes to the welcome-back branch",
+    "Sent a pre-trip checklist message (\"Your trip's almost here, here's your checklist\") and a welcome-back message (\"Welcome back, how was it?\") through WSAPI",
+    "Marked a status column after each send, so a customer departing on the 15th gets the pre-trip note on the 12th, once, and never again",
+    "Looped over customers one at a time with a Wait step to pace sending",
+    "Tested against the brief: run over a sheet of trips and confirm only the right people are messaged on the right days"
   ],
   "diagramImage": "assets/uploads/Screenshot 2026-11-13 212820-1.png",
   "tools": [
@@ -28,32 +28,32 @@
   ],
   "context": "Training programme",
   "contextDetail": "TS Academy",
-  "problem": "Customers were reminded about upcoming trips by hand, which is slow and easy to forget, and there was no consistent way to check satisfaction afterwards.",
-  "objective": "Remind each customer of their trip three days before the date, then follow up to confirm customer satisfaction, with no manual messaging.",
-  "approach": "A scheduled n8n workflow reads the booking sheet, splits customers into a pre-trip reminder branch and a follow-up branch, sends each WhatsApp message through an HTTP Request to the WSAPI WhatsApp API, and marks the customer's row as sent.",
-  "impact": "Removes manual reminder work and gives every customer the same timely reminder and satisfaction check, with a record of who has been contacted.",
+  "problem": "A travel agency kept every customer's trip in a spreadsheet (name, WhatsApp number, departure and return dates) but kept forgetting to message people before they flew and to check in when they were back, which made the agency look like it did not care.",
+  "objective": "Run a daily check that sends a WhatsApp message three days before departure and another one day after return, and records each send so no one ever gets the same message twice. Done when it can run over a sheet of trips and only the right people are messaged on the right days.",
+  "approach": "A daily scheduled n8n workflow reads the trip sheet, routes each customer to a pre-trip branch or a welcome-back branch based on their dates, sends the WhatsApp message through an HTTP Request to the WSAPI WhatsApp API, and writes to a status column so each message goes out once.",
+  "impact": "The agency contacts every traveller at the two moments that matter, with no manual effort, and the status column gives a clear record of who has been messaged.",
   "steps": [
-    "Schedule Trigger",
-    "Read Bookings (Google Sheets)",
-    "Route: Reminder or Follow-up",
+    "Daily Schedule Trigger",
+    "Read Trips (Google Sheets)",
+    "Route by Date: Pre-trip or Welcome-back",
     "Loop Over Customers",
     "Send WhatsApp Message (WSAPI)",
-    "Mark Row as Sent",
+    "Mark Status Column",
     "Wait, Then Next Customer"
   ],
   "diagramAlt": "n8n canvas: schedule trigger, Google Sheets read, two branches for trip reminders and satisfaction follow-ups, each looping through customers to send WhatsApp messages and update the sheet",
   "results": [
     {
-      "text": "Ran successfully in testing, processing 14 customer records from the booking sheet",
+      "text": "Ran successfully in testing, processing 14 customer records from the trip sheet",
       "basis": "measured"
     },
     {
-      "text": "Each customer's row is updated after sending, so reminders and follow-ups go out once per customer",
+      "text": "Only customers due a message that day were contacted, and the status column stopped any repeat sends",
       "basis": "measured"
     }
   ],
   "beforeAfter": {
-    "before": "Trip reminders sent by hand, and satisfaction checks easy to skip.",
-    "after": "Reminders go out automatically three days before each trip, followed by a satisfaction check, with every send recorded in the sheet."
+    "before": "Pre-trip and welcome-back messages depended on staff remembering, and were often missed.",
+    "after": "Every customer automatically gets a checklist three days before departure and a welcome-back message one day after return, each exactly once."
   }
 }

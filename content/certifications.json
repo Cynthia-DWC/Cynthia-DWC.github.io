@@ -1,5 +1,15 @@
 [
   {
+    "name": "Data Engineer Associate",
+    "issuer": "DataCamp",
+    "status": "completed",
+    "note": "December 2026, DEP Scholarship 2026",
+    "tracks": [
+      "data-bi"
+    ],
+    "url": "assets/uploads/datacamp-data-engineer-associate.png"
+  },
+  {
     "name": "Data Analytics (Excel, SQL, Power BI)",
     "issuer": "TechCrush Academy",
     "status": "completed",

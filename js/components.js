@@ -133,7 +133,7 @@ export function certifications(items) {
   if (!done.length && !learning.length) return '';
   const name = (c) => {
     const inner = `<span class="cert-name">${esc(c.name)}</span>${has(c.issuer) ? `<br><span class="cert-issuer">${esc(c.issuer)}${has(c.note) ? ` · ${esc(c.note)}` : ''}</span>` : (has(c.note) ? `<br><span class="cert-issuer">${esc(c.note)}</span>` : '')}`;
-    return has(c.url) ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${inner}</a>` : `<span>${inner}</span>`;
+    return has(c.url) ? `<a href="${esc(asset(c.url))}" target="_blank" rel="noopener">${inner}</a>` : `<span>${inner}</span>`;
   };
   return `<div class="certs">
     ${done.length ? `<div class="cert-col"><h3>Completed</h3><ul class="cert-list">${done.map((c) => `<li class="cert-item">${ICONS.tick}${name(c)}<span></span></li>`).join('')}</ul></div>` : ''}

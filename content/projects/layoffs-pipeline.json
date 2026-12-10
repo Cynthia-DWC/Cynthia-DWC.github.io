@@ -2,7 +2,7 @@
   "id": "layoffs-pipeline",
   "order": 3,
   "published": true,
-  "title": "Layoffs Data Cleaning and Modelling Pipeline",
+  "title": "Layoffs Data Cleaning in SQL",
   "tracks": [
     "data-bi"
   ],
@@ -12,34 +12,34 @@
   "context": "Personal project",
   "contextDetail": "",
   "featured": false,
-  "summary": "Full MySQL cleaning pipeline for a raw layoffs dataset, modelled into a star schema for visualisation.",
-  "problem": "The raw layoffs dataset contained duplicates, inconsistent text and unparsed dates, so it could not be analysed reliably.",
-  "objective": "Build a reproducible cleaning pipeline and a star schema ready for visualisation.",
-  "approach": "Worked in a staging table so the raw data stayed untouched, then cleaned and modelled the data step by step.",
+  "summary": "MySQL script that turns a raw, messy layoffs dataset into a clean, analysis-ready table: duplicates removed, text standardised, dates converted and gaps filled or removed.",
+  "problem": "The raw layoffs dataset contained duplicate rows, stray spaces and punctuation, dates stored as text, and blank or missing values, so it could not be analysed reliably.",
+  "objective": "Produce a clean, analysis-ready table while keeping the raw data untouched.",
+  "approach": "Copied the raw table into staging tables and did every change there, step by step, checking each change with a SELECT before running the UPDATE or DELETE.",
   "process": [
-    "Created a staging table",
-    "Removed duplicates",
-    "Normalised text values",
-    "Parsed dates",
-    "Engineered features such as percentage laid off",
-    "Modelled the cleaned data into a star schema",
-    "Documented each step for reproducibility"
+    "Copied the raw table into a staging table so the original stayed untouched",
+    "Flagged duplicates with ROW_NUMBER() across every column and deleted the repeats",
+    "Trimmed stray spaces from company names and trailing full stops from country names",
+    "Converted text dates with STR_TO_DATE() and changed the column to a DATE type",
+    "Turned blank industries into NULL, then filled them from other rows for the same company with a self-join",
+    "Deleted rows with neither a layoff count nor a layoff percentage",
+    "Dropped the helper column and exported the clean table to CSV"
   ],
   "steps": [
     "Raw Data",
-    "Staging",
-    "Deduplication",
-    "Text Normalisation",
-    "Date Parsing",
-    "Feature Engineering",
-    "Star Schema",
-    "Power BI"
+    "Staging Table",
+    "Remove Duplicates",
+    "Standardise Text",
+    "Convert Dates",
+    "Fill Blanks",
+    "Remove Unusable Rows",
+    "Clean Table"
   ],
   "diagramImage": "",
   "diagramAlt": "",
   "tools": [
     "MySQL",
-    "Power BI",
+    "SQL window functions",
     "Excel/CSV"
   ],
   "aiComponent": "",
@@ -48,13 +48,18 @@
     "before": "",
     "after": ""
   },
-  "impact": "Shows end-to-end ETL design, data validation and reproducible documentation.",
-  "image": "",
-  "imageAlt": "",
+  "impact": "A clean table ready for analysis, and a script anyone can re-run from the raw data to get the same result.",
+  "image": "assets/uploads/layoffs-sql-1.jpg",
+  "imageAlt": "MySQL Workbench showing the start of the cleaning script and the cleaned table",
   "liveUrl": "",
   "embedUrl": "",
-  "githubUrl": "",
+  "githubUrl": "https://github.com/Cynthia-DWC/Layoffs-Data-Cleaning-Project",
   "writeupUrl": "",
-  "screenshots": [],
-  "screenshotsCaption": ""
+  "screenshots": [
+    "assets/uploads/layoffs-sql-2.jpg",
+    "assets/uploads/layoffs-sql-3.jpg",
+    "assets/uploads/layoffs-sql-4.jpg",
+    "assets/uploads/layoffs-sql-5.jpg"
+  ],
+  "screenshotsCaption": "The cleaning script in MySQL Workbench: standardising text, handling nulls and blanks, deleting unusable rows and the final clean table"
 }

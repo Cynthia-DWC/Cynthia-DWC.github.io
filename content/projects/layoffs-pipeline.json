@@ -43,10 +43,15 @@
     "Excel/CSV"
   ],
   "aiComponent": "",
-  "results": [],
+  "results": [
+    {
+      "text": "Cleaned 2,361 raw rows into 1,999 analysis-ready rows",
+      "basis": "measured"
+    }
+  ],
   "beforeAfter": {
-    "before": "",
-    "after": ""
+    "before": "2,361 raw rows with duplicates, inconsistent text, text dates and blank values.",
+    "after": "1,999 clean, analysis-ready rows with proper DATE values."
   },
   "impact": "A clean table ready for analysis, and a script anyone can re-run from the raw data to get the same result.",
   "image": "assets/uploads/layoffs-sql-1.jpg",

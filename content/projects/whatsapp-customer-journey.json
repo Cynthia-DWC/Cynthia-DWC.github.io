@@ -10,8 +10,11 @@
     "n8n"
   ],
   "featured": false,
-  "summary": "n8n workflow that automates a customer journey over WhatsApp using webhook and HTTP Request nodes, with production bugs identified and fixed.",
+  "summary": "n8n workflow that sends customers a WhatsApp reminder three days before their trip, then a follow-up message to confirm they were satisfied.",
   "process": [
+    "Captured trip bookings through a webhook",
+    "Scheduled a WhatsApp reminder for three days before each trip",
+    "Sent a follow-up message to confirm customer satisfaction",
     "Caught and fixed production bugs"
   ],
   "diagramImage": "assets/uploads/Screenshot 2026-11-13 212820-1.png",
@@ -19,5 +22,18 @@
     "n8n",
     "Webhooks",
     "HTTP Request"
+  ],
+  "context": "Training programme",
+  "contextDetail": "TS Academy",
+  "problem": "Customers can forget upcoming trips, and asking every traveller for feedback by hand is slow and easy to skip.",
+  "objective": "Remind each customer of their trip three days before the date, then follow up to confirm customer satisfaction, with no manual messaging.",
+  "approach": "Built in n8n with Webhook and HTTP Request nodes to send WhatsApp messages at two points in the customer journey.",
+  "impact": "Fewer missed trips and a consistent way to check customer satisfaction, without staff sending messages one by one.",
+  "steps": [
+    "Trip Booking Received",
+    "Wait Until 3 Days Before Trip",
+    "Send WhatsApp Trip Reminder",
+    "Wait Until After the Trip",
+    "Send Satisfaction Follow-up"
   ]
 }

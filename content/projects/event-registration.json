@@ -20,7 +20,8 @@
     "Captured form submissions",
     "Filtered and routed registrations by condition",
     "Sent confirmation emails",
-    "Sent reminder emails"
+    "Sent reminder emails",
+    "Tested with 19 registrations, fixed the errors found in the first two runs, then re-ran the remaining 17"
   ],
   "steps": [
     "Form Submission",
@@ -40,5 +41,11 @@
   "screenshots": [
     "assets/uploads/Screenshot 2026-11-03 130044.png"
   ],
-  "screenshotsCaption": ""
+  "screenshotsCaption": "",
+  "results": [
+    {
+      "text": "Tested with 19 registrations: fixed the errors that surfaced in the first two runs, then the remaining 17 ran through successfully",
+      "basis": "measured"
+    }
+  ]
 }

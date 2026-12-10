@@ -1,5 +1,5 @@
 {
-  "title": "WhatsApp Customer Journey Workflow",
+  "title": "WhatsApp Trip Reminder and Customer Follow-up",
   "id": "whatsapp-customer-journey",
   "order": 6,
   "published": true,
@@ -10,30 +10,50 @@
     "n8n"
   ],
   "featured": false,
-  "summary": "n8n workflow that sends customers a WhatsApp reminder three days before their trip, then a follow-up message to confirm they were satisfied.",
+  "summary": "Scheduled n8n workflow that reads bookings from Google Sheets, sends each customer a WhatsApp reminder three days before their trip, then a follow-up message to confirm they were satisfied.",
   "process": [
-    "Captured trip bookings through a webhook",
-    "Scheduled a WhatsApp reminder for three days before each trip",
-    "Sent a follow-up message to confirm customer satisfaction",
-    "Caught and fixed production bugs"
+    "Scheduled the workflow to run automatically and read all bookings from Google Sheets",
+    "Used IF logic to route each customer to the pre-trip reminder or the satisfaction follow-up",
+    "Looped over customers one at a time, sending each WhatsApp message through an HTTP Request to WSAPI",
+    "Updated each customer's row after sending, so no one is messaged twice",
+    "Added a Wait step between messages to pace sending",
+    "Replaced the manual reminder process and tested the workflow end to end"
   ],
   "diagramImage": "assets/uploads/Screenshot 2026-11-13 212820-1.png",
   "tools": [
     "n8n",
-    "Webhooks",
-    "HTTP Request"
+    "Google Sheets",
+    "HTTP Request",
+    "WSAPI (WhatsApp API)"
   ],
   "context": "Training programme",
   "contextDetail": "TS Academy",
-  "problem": "Customers can forget upcoming trips, and asking every traveller for feedback by hand is slow and easy to skip.",
+  "problem": "Customers were reminded about upcoming trips by hand, which is slow and easy to forget, and there was no consistent way to check satisfaction afterwards.",
   "objective": "Remind each customer of their trip three days before the date, then follow up to confirm customer satisfaction, with no manual messaging.",
-  "approach": "Built in n8n with Webhook and HTTP Request nodes to send WhatsApp messages at two points in the customer journey.",
-  "impact": "Fewer missed trips and a consistent way to check customer satisfaction, without staff sending messages one by one.",
+  "approach": "A scheduled n8n workflow reads the booking sheet, splits customers into a pre-trip reminder branch and a follow-up branch, sends each WhatsApp message through an HTTP Request to the WSAPI WhatsApp API, and marks the customer's row as sent.",
+  "impact": "Removes manual reminder work and gives every customer the same timely reminder and satisfaction check, with a record of who has been contacted.",
   "steps": [
-    "Trip Booking Received",
-    "Wait Until 3 Days Before Trip",
-    "Send WhatsApp Trip Reminder",
-    "Wait Until After the Trip",
-    "Send Satisfaction Follow-up"
-  ]
+    "Schedule Trigger",
+    "Read Bookings (Google Sheets)",
+    "Route: Reminder or Follow-up",
+    "Loop Over Customers",
+    "Send WhatsApp Message (WSAPI)",
+    "Mark Row as Sent",
+    "Wait, Then Next Customer"
+  ],
+  "diagramAlt": "n8n canvas: schedule trigger, Google Sheets read, two branches for trip reminders and satisfaction follow-ups, each looping through customers to send WhatsApp messages and update the sheet",
+  "results": [
+    {
+      "text": "Ran successfully in testing, processing 14 customer records from the booking sheet",
+      "basis": "measured"
+    },
+    {
+      "text": "Each customer's row is updated after sending, so reminders and follow-ups go out once per customer",
+      "basis": "measured"
+    }
+  ],
+  "beforeAfter": {
+    "before": "Trip reminders sent by hand, and satisfaction checks easy to skip.",
+    "after": "Reminders go out automatically three days before each trip, followed by a satisfaction check, with every send recorded in the sheet."
+  }
 }

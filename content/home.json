@@ -107,11 +107,9 @@
     "recruitment-automation",
     "twwc-counselling-allocation",
     "air-001",
-    "clinical-dashboard",
     "event-registration",
     "layoffs-pipeline",
-    "daily-sales-reporting",
-    "error-handling-rebuild"
+    "daily-sales-reporting"
   ],
   "experienceHeading": "Experience",
   "confidentialityNote": "Employer work is described without client or internal data. Project screenshots use public or synthetic datasets.",

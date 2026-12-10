@@ -345,7 +345,7 @@ body::before {
 .showcase-head h3 { font-size: 1.15rem; }
 .showcase-item.is-flagship .showcase-head h3 { font-size: var(--fs-lg); }
 .showcase-head a { color: var(--accent-bright); }
-.showcase-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--s5); }
+.showcase-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--s5); align-items: start; }
 .showcase-grid .flow { grid-auto-flow: row; grid-auto-columns: auto; overflow: visible; }
 .showcase-grid .flow-step { grid-template-columns: 34px 1fr; align-items: baseline; padding: 10px 12px; }
 .showcase-grid .flow-step:not(:last-child)::after { top: auto; bottom: -15px; right: auto; left: 28px; width: 1px; height: 14px; }
